@@ -65,7 +65,6 @@ esac
 
 # Oh My Zsh Installation
 if [ -d "${HOME}/.oh-my-zsh" ]; then
-    source "${HOME}/.omzsh"
     source ~/.oh-my-zsh/lib/completion.zsh
     unset LESS
 fi
