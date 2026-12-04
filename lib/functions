@@ -316,8 +316,10 @@ copyFiles() {
     fi
 
     ask "Initialize crontab"
-    if [ "$RESPONSE" = true ]; then
-        crontab ${DOTFILES_PATH}/shell/crontab
+    if [ $(commandExists "crontab") ]; then
+        if [ "$RESPONSE" = true ]; then
+            crontab ${DOTFILES_PATH}/shell/crontab
+        fi
     fi
 
     if [ $(commandExists "code") ]; then
@@ -331,13 +333,11 @@ copyFiles() {
     if [ $? -eq 0 ]; then
         ask "Copy .zprofile"
         if [ "$RESPONSE" = true ]; then
-            echo -e "Copying .zprofile\n"
             cp -v ${DOTFILES_PATH}/zsh/.zprofile ~/
         fi
 
         ask "Copy .zshrc"
         if [ "$RESPONSE" = true ]; then
-            echo -e "Copying .zshrc\n"
             cp -v ${DOTFILES_PATH}/zsh/.zshrc ~/
         fi
 
@@ -555,7 +555,7 @@ installNodePackages() {
 # Installs Linux Packages
 #- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 installLinuxPackages() {
-    sudo apt-get install -y "${1[*]}"
+    sudo apt-get install -y ${1}
 }
 
 #- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
